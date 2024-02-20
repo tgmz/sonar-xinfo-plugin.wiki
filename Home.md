@@ -24,22 +24,22 @@ So i thought: I can write a better one.
 # Principle: Let the compiler do the job!
 I soon found out that the default way of SonarQube plugins will not work for ancient laguanges like PL/I or COBOL by simply parsing the source code. If you are interested, here are my thoughts on [why](https://github.com/tgmz/sonar-xinfo-plugin/wiki/why). On the other hand the Enterprise PL/I Compiler can provide all the information necessary.
 
-### Make the compiler noisy
+## Make the compiler noisy
 ### Example
 Consider this piece of PL/I code:
 
 ```
- COND: PROC OPTIONS(MAIN); /* Equivalent to "public static void main(String args[])" in Java */
+ COND: PROC OPTIONS(MAIN); /* Equivalent to 'public static void main(String args[])' in Java */
  DECLARE I0 BIN FIXED(31) INIT(1); /* A integer variable with value 1 */
 
  IF (IO = 1) /* Notice the typo: "O" instead of zero! */
  THEN
-    PUT SKIP LIST ("I0 = ", I0);
+    PUT SKIP LIST ("I0 = " || I0); /* Equivalent to 'System.out.println("I0 = " + I0)' in Java */
 
  END COND;
 ```
 
-If you run this code the output will be empty and it will take you some time to figure out, why, until you look at the compile listing where you find the answer:
+If you run this code the output will be empty and it will take you some time to figure out why, until you look at the compile listing where you find the answer:
 
 ```
   IBM1039I I       7.0    Variable IO is implicitly declared.
@@ -55,5 +55,7 @@ Since version 3 IBM's compiler provides options designed for quality assurance. 
 
 The text may be the same but this time it is an error or "E level message" and you as the developer are forced to deal with it because in this case the compiler does not produce executable code.
 
-### Don't parse the source code, parse the compile listing
+To be honest this example refers to a time long gone: ``RULES(NOLAXDCL)`` is now the default. But it does a good job in explaining the idea.
+
+## Don't parse the source code, parse the compile listing
 This is not so easy as it seems: The compiler output is meant to be read by humans. It differs with every compiler release and changing a single option can lead to a completely different output.

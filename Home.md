@@ -1,26 +1,13 @@
-Welcome to the sonar-xinfo-plugin wiki!
+The **xinfo-plugin** for SonarQube helps you to analyze decades old COBOL, PL/I and even Assembler code.
 
 # History
 In 1992 I started working as a PL/I developer. PL/I (Programming Language One) was developed by IBM in the 1960's. It is a multi purpose programming language designed for data processing, numerical computation and system programming. It is still heavily used for writing code which runs on IBM's Mainframe operating system "z/OS".
 
-In these times developing PL/I code was a stressful process:
-* Edit your [code](https://github.com/tgmz/sonar-xinfo-plugin/wiki/PL-I-Helloworld)
-* Compile it by running a [script](https://github.com/tgmz/sonar-xinfo-plugin/wiki/JCL-Helloworld) which invokes the compiler
-* In 9 out of 10 times this script ends with a return code 8 or higher which means the compiler detected an error
-* You browse the [compile listing](https://github.com/tgmz/sonar-xinfo-plugin/wiki/Compilelisting-Helloworld)
-and scroll to the end where the compiler message summary is located.
-* Especially when writing whole new code you see a bunch of "E-level messages" ("E" for "Error"). 
-* You make a mental note of the line numbers of all errors. Or at least some if there are to many.
-* Switch back to step 1, correct as many errors you can and start again
-* Repeat the process until your compile script ends with return code 4 or 0.
-
-Believe it or not: Many developers still work that way although modern tooling provides much better ways.
-
-About 2010 when I have already switched to Java I stumbled across SonarQube and I use its community version ever since. When I found out there was also a PL/I plugin for SonarQube I tried it out but became disappointed soon.
+About 2010, when I have already switched to Java, I stumbled across SonarQube and I use its community version ever since. When I found out there was also a PL/I plugin for SonarQube I tried it out but became disappointed soon.
 * There are only 21 out-of-the-box rules
 * Most of them are either trivial or do not apply to z/OS code
 
-So i thought: I can write a better one.
+So I thought: I can write a better one.
 
 # Principle: Let the compiler do the job!
 I soon found out that the default way of SonarQube plugins (simply parsing the source code) will not work for ancient languages like PL/I or COBOL. If you are interested, here are my thoughts on [why](https://github.com/tgmz/sonar-xinfo-plugin/wiki/why). On the other hand the Enterprise PL/I Compiler can provide all the information necessary.
@@ -80,6 +67,7 @@ This option let the compiler produce an additional listing, containing a small e
    </MESSAGE>
 </PACKAGE>
 ```
+
 
 # The SonarQube command line client
 Assume you are familiar with invoking SonarQube in a Maven build (or Gradle respectivly). How to to do this for PL/I? The answer is the SonarQube command line client. Simply download it [here](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/) and execute ``sonar-scanner.bat -h`` to receive further instructions.

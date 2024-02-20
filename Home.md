@@ -4,7 +4,7 @@ Welcome to the sonar-xinfo-plugin wiki!
 In 1992 I started working as a PL/I developer. PL/I (Programming Language One) was developed by IBM in the 1960's. It is a multi purpose programming language designed for data processing, numerical computation and system programming. It is still heavily used for writing code which runs on IBM's Mainframe system "z/OS".
 
 In these times developing PL/I code was a stressful process:
-* Edit your code
+* Edit your [code](https://github.com/tgmz/sonar-xinfo-plugin/wiki/Compilelisting-Helloworld)
 * Compile it by running a script which invokes the compiler
 * In 9 out of 10 times this script ends with a return code 8 or higher which means the compiler detected an error
 * You browse the compiler listing and scroll to the end where the compiler message summary is located.

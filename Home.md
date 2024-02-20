@@ -80,3 +80,6 @@ This option let the compiler produce an additional listing, containing a small e
    </MESSAGE>
 </PACKAGE>
 ```
+
+# The SonarQube command line client
+Assume you are familiar with invoking SonarQube in a Maven build. How to to do this for PL/I?

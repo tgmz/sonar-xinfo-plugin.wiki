@@ -11,7 +11,8 @@ In these times developing PL/I code was a stressful process:
 and scroll to the end where the compiler message summary is located.
 * Especially when writing whole new code you see a bunch of "E-level messages" ("E" for "Error"). 
 * You make a mental note of the line numbers of all errors. Or at least some if there are to many.
-* Switch back to step 1 and repeat the process until your compile script ends with return code 4 or 0.
+* Switch back to step 1, correct as many errors you can and start again
+* Repeat the process until your compile script ends with return code 4 or 0.
 
 Believe it or not: Many developers still work that way although modern tooling provides much better ways.
 
@@ -22,7 +23,7 @@ About 2010 when I have already switched to Java I stumbled across SonarQube and 
 So i thought: I can write a better one.
 
 # Principle: Let the compiler do the job!
-I soon found out that the default way of SonarQube plugins will not work for ancient laguanges like PL/I or COBOL by simply parsing the source code. If you are interested, here are my thoughts on [why](https://github.com/tgmz/sonar-xinfo-plugin/wiki/why). On the other hand the Enterprise PL/I Compiler can provide all the information necessary.
+I soon found out that the default way of SonarQube plugins (simply parsing the source code) will not work for ancient languages like PL/I or COBOL. If you are interested, here are my thoughts on [why](https://github.com/tgmz/sonar-xinfo-plugin/wiki/why). On the other hand the Enterprise PL/I Compiler can provide all the information necessary.
 
 ## Make the compiler noisy
 ### Example
@@ -45,9 +46,9 @@ If you run this code the output will be empty and it will take you some time to 
   IBM1039I I       7.0    Variable IO is implicitly declared.
 ```
 
-If the PL/I compiler stumbles across an undeclared variable it implicitly declares it with attributes depending on its first letter and with no initialization. The compiler issues a message but only as information (an "I level message"). And _no_ PL/I developer looks at the compile listing if its return code is 4 or less ;-)
+If the PL/I compiler stumbles across an undeclared variable it implicitly declares it with attributes depending on its first letter. In this case, IO becomes a ``smallint`` variable with value zero which explains why the THEN clause isn't executed. The compiler issues a message but only as information (an "I level message"). And _no_ PL/I developer looks at the compile listing if its return code is 0 ;-). Even return code 4 which means the compiler issued at least one warning (or "W level message") is considered as "Fine. Maybe I have a look at the warning later on but now I have to test the code".
 
-Since version 3 IBM's compiler provides options designed for quality assurance. They are all suboptions to the ''RULES'' directive. E.g. ´´RULES(NOLAXDCL)`` let the compiler flag undeclared variables. If you would have invoked the PL/I compiler with this option, you would have received a slightly different message:
+Since version 4 IBM's compiler provides options designed for quality assurance. They are all suboptions to the ``RULES`` directive. E.g. ``RULES(NOLAXDCL)`` let the compiler flag undeclared variables. If you would have invoked the PL/I compiler with this option, you would have received a slightly different message:
 
 ```
  IBM1373I E       7.0    Variable IO is implicitly declared.
@@ -60,7 +61,7 @@ To be honest this example refers to a time long gone: ``RULES(NOLAXDCL)`` is now
 ## Don't parse the source code, parse the compile listing
 The compiler output is meant to be read by humans. It differs with every compiler release and changing a single option can lead to a completely different output. Now it's the time to introduce another option: ``XINFO(XML)``.
 
-This option let the compiler produce an additional listing, containing a small extract of the original listing, but _in XML format_. And parsing XML is easy. In this listing the compilation error in the example above looks like this:
+This option let the compiler produce an additional listing, containing a small extract of the original listing, but _in XML format_. And parsing XML is easy. This is what this option produces for the example above::
 
 ```
 <PACKAGE> 

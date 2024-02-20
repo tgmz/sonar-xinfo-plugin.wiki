@@ -68,6 +68,10 @@ This option let the compiler produce an additional listing, containing a small e
 </PACKAGE>
 ```
 
+# Putting it together: The ``sonar-xinfo-plugin``
+With this information the approach is pretty straighforward. During analysis whenever the sonar-xinfo plugin detects a .pli file it looks for the appropriate .xml file. Every MESSAGENUMBER in the xml file corresponds with a new SonarQube rule. The plugin reports the content of the MESSAGE tag as a violation of this particular rule to the SonarQube server. When you open the SonarQube Web-UI you see this violation in form of a _code smell_. Have a 
+[look](https://github.com/tgmz/sonar-xinfo-plugin/assets/6095745/b710afdf-b82c-4c2c-9168-5115b515d3db)
+
 
 # The SonarQube command line client
-Assume you are familiar with invoking SonarQube in a Maven build (or Gradle respectivly). How to to do this for PL/I? The answer is the SonarQube command line client. Simply download it [here](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/) and execute ``sonar-scanner.bat -h`` to receive further instructions.
+But how to run the analysis? Assume you are familiar with invoking SonarQube in a Maven build (or Gradle respectivly). How to to do this for PL/I? The answer is the SonarQube command line client. Simply download it [here](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/) and execute ``sonar-scanner.bat -h`` to receive further instructions.

@@ -4,7 +4,7 @@ Welcome to the sonar-xinfo-plugin wiki!
 In 1992 I started working as a PL/I developer. PL/I (Programming Language One) was developed by IBM in the 1960's. It is a multi purpose programming language designed for data processing, numerical computation and system programming. It is still heavily used for writing code which runs on IBM's Mainframe operating system "z/OS".
 
 In these times developing PL/I code was a stressful process:
-* Edit your [code](https://github.com/tgmz/sonar-xinfo-plugin/files/14344356/pli.txt)
+* Edit your [code](https://github.com/tgmz/sonar-xinfo-plugin/wiki/PL-I-Helloworld)
 * Compile it by running a [script](https://github.com/tgmz/sonar-xinfo-plugin/wiki/JCL-Helloworld) which invokes the compiler
 * In 9 out of 10 times this script ends with a return code 8 or higher which means the compiler detected an error
 * You browse the [compile listing](https://github.com/tgmz/sonar-xinfo-plugin/wiki/Compilelisting-Helloworld)
@@ -55,7 +55,27 @@ Since version 3 IBM's compiler provides options designed for quality assurance. 
 
 The text may be the same but this time it is an error or "E level message" and you as the developer are forced to deal with it because in this case the compiler does not produce executable code.
 
-To be honest this example refers to a time long gone: ``RULES(NOLAXDCL)`` is now the default. But it does a good job in explaining the idea.
+To be honest this example refers to a time long gone: ``RULES(NOLAXDCL)`` is now the default. But it serves well for explaining the idea.
 
 ## Don't parse the source code, parse the compile listing
-This is not so easy as it seems: The compiler output is meant to be read by humans. It differs with every compiler release and changing a single option can lead to a completely different output.
+The compiler output is meant to be read by humans. It differs with every compiler release and changing a single option can lead to a completely different output. Now it's the time to introduce another option: ``XINFO(XML)``.
+
+This option let the compiler produce an additional listing, containing a small extract of the original listing, but _in XML format_. And parsing XML is easy. In this listing the compilation error in the example above looks like this:
+
+```
+<PACKAGE> 
+   <FILEREFERENCETABLE> 
+      <FILECOUNT>1</FILECOUNT> 
+      <FILE> 
+         <FILENUMBER>1</FILENUMBER> 
+         <FILENAME>ZXP.ZDEV.PLI(COND)</FILENAME> 
+      </FILE> 
+   </FILEREFERENCETABLE> 
+   <MESSAGE>
+      <MSGNUMBER>IBM1373I E</MSGNUMBER>
+      <MSGLINE>7</MSGLINE>
+      <MSGFILE>0</MSGFILE>
+      <MSGTEXT>Variable IO is implicitly declared. </MSGTEXT>
+   </MESSAGE>
+</PACKAGE>
+```

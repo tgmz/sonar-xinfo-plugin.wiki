@@ -1,8 +1,3 @@
-``
-
-``
-`` 
-
 15655-PL5  IBM(R) Enterprise PL/I for z/OS       V5.R3.M0 (Built:20231107)                      2024.02.20 04:56:54   Page     1
 -                     Options Specified
 0  Install:
@@ -198,4 +193,3 @@
 0 MACRO            0                0  /  0                   0 secs
   Compiler         8                2  /  1                   0 secs
 0 End of compilation of HELLOW
-``

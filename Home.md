@@ -54,7 +54,7 @@ Since version 4 IBM's compiler provides options designed for quality assurance. 
  IBM1373I E       7.0    Variable IO is implicitly declared.
 ```
 
-The text may be the same but this time it is an error or "E level message" and you as the developer are forced to deal with it because in this case the compiler does not produce executable code.
+The text is the same but this time it is an error or "E level message" and you as the developer are forced to deal with it because in this case the compiler does not produce executable code.
 
 To be honest this example refers to a time long gone: ``RULES(NOLAXDCL)`` is now the default. But it serves well for explaining the idea.
 
@@ -82,4 +82,4 @@ This option let the compiler produce an additional listing, containing a small e
 ```
 
 # The SonarQube command line client
-Assume you are familiar with invoking SonarQube in a Maven build. How to to do this for PL/I?
+Assume you are familiar with invoking SonarQube in a Maven build (or Gradle respectivly). How to to do this for PL/I? The answer is the SonarQube command line client. Simply download it [here](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/) and execute ``sonar-scanner.bat -h`` to receive further instructions.

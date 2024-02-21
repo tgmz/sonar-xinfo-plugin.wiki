@@ -1,3 +1,8 @@
+Prerequisites:
+* JDK 17+
+* SonarQube [6.3, 10.4)
+* sonar-scanner-cli-4.7.0.2747+
+
 # Setup SonarQube
 ## Prepare the xinfo plugin
 Clone
@@ -29,10 +34,24 @@ Build the plugin
 
 ``mv install``
 
+## Install the plugin
 Copy the plugin to the SonarQube extensions folder
 
 ``cp target/sonar-xinfo-plugin-<version>.jar <sonar-root>/extensions/plugins``
 
 Restart SonarQube
+
+# Test
+``cd examples``
+
+Edit sonar-project.properties. Add line
+
+``sonar.host.url=<your SonarQube server URL>``
+
+Run sonar-scanner 
+
+``<sonar-scanner-root>/bin/sonar-scanner``
+
+Open ``<your SonarQube server URL>`` and look for project "Example". Project should contain one code smell "xinfo-pli:IBM1316I: END label is not a label on any open group."
 
 

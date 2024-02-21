@@ -10,4 +10,4 @@ Most custom scanners are based on tools like lex and yacc which require the lang
 * Fortran and PL/I are known to be context-sensitive and _not_ context-free.
 * This means no such scanner will ever support PL/I in it‘s full strength
 
-In 30 years of writing COBOL and PL/I code I came to the conclusion: The only reliable scanner are IBM‘s Enterprise compilers.
+In 30 years of writing COBOL and PL/I code I came to the conclusion: The only reliable scanners are IBM‘s Enterprise compilers.

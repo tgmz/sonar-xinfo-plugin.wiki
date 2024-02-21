@@ -32,7 +32,7 @@ git checkout tags/<desired version> -b <arbitrary branch name>
 
 Build the plugin
 
-``mv install``
+``mvn install``
 
 ## Install the plugin
 Copy the plugin to the SonarQube extensions folder
@@ -44,9 +44,9 @@ Restart SonarQube
 # Test
 ``cd examples``
 
-Edit sonar-project.properties. Add line
+Edit sonar-project.properties. Add a line
 
-``sonar.host.url=<your SonarQube server URL>``
+``sonar.host.url=<your SonarQube server URL>`` 
 
 Run sonar-scanner 
 

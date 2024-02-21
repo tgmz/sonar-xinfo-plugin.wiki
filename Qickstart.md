@@ -22,12 +22,17 @@ If the desired version doesn't show up take the nearest lower one. Higher versio
 
 ```
 cd sonar-xinfo-plugin
-git checkout tags/<desired version> -b <arbitry branch name>
+git checkout tags/<desired version> -b <arbitrary branch name>
 ```
 
 Build the plugin
 
 ``mv install``
 
+Copy the plugin to the SonarQube extensions folder
+
+``cp target/sonar-xinfo-plugin-<version>.jar <sonar-root>/extensions/plugins``
+
+Restart SonarQube
 
 

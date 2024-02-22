@@ -1,5 +1,5 @@
 # History
-In 1992 I started working as a PL/I developer. PL/I (Programming Language One) was developed by IBM in the 1960's. It is a multi purpose programming language designed for data processing, numerical computation and system programming. It is still heavily used for writing code which runs on IBM's Mainframe operating system "z/OS".
+In 1992 I started working as a PL/I developer. PL/I (Programming Language One) was developed by IBM in the 1960's. It is a multi purpose programming language designed for data processing, numerical computation and system programming. It is still heavily used for writing code which runs on IBM's Mainframe operating systems like z/OS.
 
 About 2010, when I have already switched to Java, I stumbled across SonarQube and I use its community version ever since. When I found out there was also a PL/I plugin for SonarQube I tried it out but became disappointed soon.
 * There are only 21 out-of-the-box rules
@@ -18,7 +18,7 @@ Consider this piece of PL/I code:
  COND: PROC OPTIONS(MAIN); /* Equivalent to 'public static void main(String args[])' in Java */
  DECLARE I0 BIN FIXED(31) INIT(1); /* A integer variable with value 1 */
 
- IF (IO = 1) /* Notice the typo: "O" instead of zero! */
+ IF (IO = 1) /* Notice the typo: Letter "O" instead of number zero! */
  THEN
     PUT SKIP LIST ("I0 = " || I0); /* Equivalent to 'System.out.println("I0 = " + I0)' in Java */
 
@@ -31,7 +31,7 @@ If you run this code the output will be empty and it will take you some time to 
   IBM1039I I       7.0    Variable IO is implicitly declared.
 ```
 
-If the PL/I compiler stumbles across an undeclared variable it implicitly declares it with attributes depending on its first letter. In this case, IO becomes a ``smallint`` variable with value zero which explains why the THEN clause isn't executed. The compiler issues a message but only as information (an "I level message"). And _no_ PL/I developer looks at the compile listing if its return code is 0 ;-). Even return code 4 which means the compiler issued at least one warning (or "W level message") is considered as "Fine. Maybe I have a look at the warning later on but now I have to test the code".
+If the PL/I compiler stumbles across an undeclared variable it implicitly declares it with attributes depending on its first letter. In this case, IO becomes a ``smallint`` variable with value zero which explains why the THEN clause isn't executed. The compiler issues a message but only as information (an "I level message"). And _no_ PL/I developer looks at the compile listing if its return code is 0 ;-). Even return code 4 which means the compiler issued at least one warning (or "W level message") is considered as "Fine. Maybe I have a look at the warning later on but now I have to test my code".
 
 Since version 4 IBM's compiler provides options designed for quality assurance. They are all suboptions to the ``RULES`` directive. E.g. ``RULES(NOLAXDCL)`` let the compiler flag undeclared variables. If you would have invoked the PL/I compiler with this option, you would have received a slightly different message:
 

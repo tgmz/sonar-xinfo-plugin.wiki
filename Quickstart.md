@@ -8,7 +8,10 @@ Prerequisites:
 ## Prepare the xinfo plugin
 Clone
 
-``git clone https://github.com/tgmz/sonar-xinfo-plugin.git``
+```
+git clone https://github.com/tgmz/sonar-xinfo-plugin.git
+cd sonar-xinfo-plugin
+```
 
 Look for the required version
 
@@ -27,7 +30,6 @@ Sonar-API-9.9
 If the desired version doesn't show up take the nearest lower one. Higher versions will cause the SonarQube server to stop.
 
 ```
-cd sonar-xinfo-plugin
 git checkout tags/<desired version> -b <arbitrary branch name>
 ```
 
@@ -38,14 +40,14 @@ Build the plugin
 ## Install the plugin
 Copy the plugin to the SonarQube extensions folder
 
-``cp target/sonar-xinfo-plugin-<version>.jar <sonar-root>/extensions/plugins``
+``cp sonar-xinfo-plugin/target/sonar-xinfo-plugin-<version>.jar <sonar-root>/extensions/plugins``
 
 Restart SonarQube
 
 # Test
 ``cd examples``
 
-Edit sonar-project.properties. Add a line
+If your server doesn't run on the default address http://localhost:9000, edit sonar-project.properties and add a line
 
 ``sonar.host.url=<your SonarQube server URL>`` 
 

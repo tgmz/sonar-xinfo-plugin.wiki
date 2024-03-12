@@ -1,7 +1,7 @@
 Prerequisites:
 * JDK 17+
 * Maven 3.8.1+
-* SonarQube [6.3, 10.4)
+* SonarQube [6.3, 10.4.1]
 * sonar-scanner-cli-4.7.0.2747+
 
 # Setup SonarQube
@@ -17,6 +17,7 @@ Look for the required version
 
 ```
 $ git tag
+Sonar-API-10.4.1
 Sonar-API-10.3
 Sonar-API-6.3
 Sonar-API-6.7
@@ -27,7 +28,9 @@ Sonar-API-9.9
 ...
 ```
 
-If the desired version doesn't show up take the nearest lower one. Higher versions will cause the SonarQube server to stop.
+If the desired version doesn't show up
+* take the nearest lower one. Higher versions will cause the SonarQube server to stop.
+* except for SonarQube 10.4.0: Use version 10.4.1 instead
 
 ```
 git checkout tags/<desired version> -b <arbitrary branch name>

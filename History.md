@@ -8,7 +8,7 @@ About 2010, when I have already switched to Java, I stumbled across SonarQube an
 So I thought: I can write a better one.
 
 # Principle: Let the compiler do the job!
-I soon found out that the default way of SonarQube plugins (simply parsing the source code) will not work for ancient languages like PL/I or COBOL. If you are interested, here are my thoughts on [why](https://github.com/tgmz/sonar-xinfo-plugin/wiki/why). On the other hand the Enterprise PL/I Compiler can provide all the information necessary.
+I soon found out that the default way of SonarQube plugins (parsing directly the source code) will not work for ancient languages like PL/I or COBOL. If you are interested, here are my thoughts on [why](https://github.com/tgmz/sonar-xinfo-plugin/wiki/why). On the other hand the Enterprise PL/I Compiler can provide all the information necessary.
 
 ## Make the compiler noisy
 ### Example

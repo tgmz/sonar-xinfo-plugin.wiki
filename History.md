@@ -73,3 +73,50 @@ With this information the approach is pretty straighforward. During analysis whe
 
 # The SonarQube command line client
 But how to run the analysis? Assume you are familiar with invoking SonarQube in a Maven build (or Gradle respectivly). How to to do this for PL/I? The answer is the SonarQube command line client. Simply download it [here](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/) and execute ``sonar-scanner.bat -h`` to receive further instructions.
+
+During a Maven build the sonar-maven-plugin obtains the SonarQube settings like project name and version from pom.xml. The Sonar scanner requires a file `sonar-project.properties` with these settings:
+```
+# must be unique in a given SonarQube instance
+sonar.projectKey=example.example
+
+# this is the name and version displayed in the SonarQube UI. Was mandatory prior to SonarQube 6.1.
+sonar.projectName=Example
+sonar.projectVersion=1.0
+
+# Path is relative to the sonar-project.properties file. Replace "\" by "/" on Windows.
+# Since SonarQube 4.2, this property is optional if sonar.modules is set. 
+# If not set, SonarQube starts looking for source code from the directory containing 
+# the sonar-project.properties file.
+# It is important to store the XINFO files outside of the sonar.sources directory.
+# Otherwise they would be scanned by Sonar's XML-scanner plugin.
+sonar.sources=src
+
+# Encoding of the source code. Default is default system encoding
+sonar.sourceEncoding=UTF-8
+
+# Root for the XINFO files
+sonar.xinfo.root.xinfo=xinfo
+```
+
+This is a typical, very simple directory layout:
+```
+$ ls -goR
+.:
+total 4
+-rwxrwx---+ 1 1221 Apr  3 11:30 sonar-project.properties
+drwxrwx---+ 1    0 Apr  1 12:07 src
+drwxrwx---+ 1    0 Apr  1 12:07 xinfo
+
+./src:
+total 4
+-rwxrwx---+ 1 743 Apr  1 12:40 aplitest.pli
+
+./xinfo:
+total 4
+-rwxrwx---+ 1 1076 Apr  3 11:37 aplitest.xml
+```
+
+Now you can invoke the Sonar scanner from here:
+```
+/opt/sonar-scanner-cli-4.7.0.2747-linux/bin/sonar-scanner
+```

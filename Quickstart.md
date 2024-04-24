@@ -1,7 +1,7 @@
 Prerequisites:
 * JDK 17+
 * Maven 3.8.1+
-* SonarQube [6.3, 10.4.1]
+* SonarQube [6.3, 10.5]
 * sonar-scanner-cli-4.7.0.2747+
 
 # Setup SonarQube
